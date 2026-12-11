@@ -964,7 +964,7 @@ function titleScreen(){
   t.classList.toggle('night', night);
   t.innerHTML = '<canvas id="tcv" aria-hidden="true"></canvas>'
     + '<div class="top"><h1>' + esc(G.title).replace(/(\d+)/g, '<span class="num">$1</span>') + '</h1><p class="sub">' + esc(night && G.subtitleBad ? G.subtitleBad : G.subtitle) + '</p></div>'
-    + '<div class="bottom"><div class="menu"><button data-t="new">Yeni zaman çizelgesi</button>' + (auto ? '<button data-t="cont">Devam et</button>' : '') + (P.seen.good && P.seen.neutral && P.seen.bad ? '<button data-t="n0" class="n0btn">0. Gece</button>' : '') + '<button data-t="load">Kayıtlı oyunu yükle</button><button data-t="shop">Arşiv · ' + P.coins + ' jeton</button></div>'
+    + '<div class="bottom"><div class="menu"><button data-t="new">Yeni zaman çizelgesi</button>' + (auto ? '<button data-t="cont">Devam et</button>' : '') + (P.seen.good && P.seen.neutral && P.seen.bad ? '<button data-t="n0" class="n0btn">0. Gece</button>' : '') + '<button data-t="load">Kayıtlı oyunu yükle</button><button data-t="shop">Arşiv · ' + P.coins + ' jeton</button>' + (FS.ok ? '<button data-t="fs">' + (FS.on() ? 'Tam ekrandan çık' : 'Tam ekran') + '</button>' : '') + '</div>'
     + '<div class="foot">Bulunan sonlar ' + n + '/' + total + '</div></div>';
   titleScene($('#tcv'), night);
   Music.play(night ? 'baslik_gece' : 'baslik');
@@ -977,6 +977,7 @@ $('#title').addEventListener('click', e => {
   else if (b.dataset.t === 'load') slots('load');
   else if (b.dataset.t === 'shop') shop();
   else if (b.dataset.t === 'n0') night0();
+  else if (b.dataset.t === 'fs') FS.toggle();
 });
 
 /* ---------- input ---------- */
@@ -984,10 +985,25 @@ $('#hud').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   e.stopPropagation();
   if (mode !== 'say' && mode !== 'choice') return;
+  if (b.dataset.act === 'fs') { FS.toggle(); return; }
   if (b.dataset.act === 'snd') { const on = Blip.toggle(); b.textContent = on ? 'Ses' : 'Sessiz'; Music.mute(on); return; }
   ({timeline: () => timeline(), save: () => slots('save'), load: () => slots('load'), title: titleScreen})[b.dataset.act]();
 });
 $('#stage').addEventListener('click', () => advance());
+/* Tam ekran: tarayıcı destekliyorsa (iPhone Safari desteklemez, buton gizlenir). F tuşu da çalışır. */
+const FS = (() => {
+  const d = document, el = d.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen, exit = d.exitFullscreen || d.webkitExitFullscreen;
+  const on = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+  const sync = () => { const t = on() ? 'Tam ekrandan çık' : 'Tam ekran';
+    d.querySelectorAll('[data-t="fs"]').forEach(b => b.textContent = t);
+    d.querySelectorAll('[data-act="fs"] .fs-l').forEach(b => b.textContent = on() ? 'Pencere' : 'Tam ekran'); };
+  ['fullscreenchange','webkitfullscreenchange'].forEach(ev => d.addEventListener(ev, sync));
+  const ok = !!req && (d.fullscreenEnabled !== false || d.webkitFullscreenEnabled);
+  if (!ok) d.querySelectorAll('[data-act="fs"]').forEach(b => b.remove());
+  return { ok, on, toggle(){ try { const p = on() ? exit.call(d) : req.call(el, {navigationUI: 'hide'}); if (p && p.catch) p.catch(() => {}); } catch(e) {} } };
+})();
+document.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !(e.target.closest && e.target.closest('input,textarea'))) { FS.toggle(); return; } });
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if ((e.key === ' ' || e.key === 'Enter') && mode === 'say') { e.preventDefault(); advance(); }
