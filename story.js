@@ -34,8 +34,14 @@
    ===================================================================== */
 const P_ = 'art/chars/';
 const all7 = f => ({notr:f, mutlu:f, uzgun:f, kizgin:f, saskin:f, gergin:f, dusunceli:f});
+/* Öğrenciler: mutlu / üzgün / düz çizimleri */
+const ST = n => { const d=P_+n+'_duz.webp', m=P_+n+'_mutlu.webp', u=P_+n+'_uzgun.webp';
+  return {notr:d, mutlu:m, saskin:d, uzgun:u, gergin:u, dusunceli:d, kizgin:d}; };
+/* Efsaneler: ciddi / kararlı / düşünceli çizimleri. excited=true → mutlu satırlarda "kararlı" duruş */
+const HI = (n, excited) => { const c=P_+n+'_ciddi.webp', k=P_+n+'_kararli.webp', t=P_+n+'_dusunceli.webp';
+  return {notr:c, mutlu:excited?k:c, saskin:c, kararli:k, kizgin:k, uzgun:t, gergin:t, dusunceli:t}; };
 window.GAME = {
-  title: 'Havacılıkta 5 Gece',
+  title: 'Pır Pır Havacılık Kulübü',
   subtitle: 'Havacılık efsanelerinin sınıf arkadaşın olduğu bir zaman çizelgesi.',
   subtitleBad: 'Her şeye sahipsin. Yanında kimse yok.',
   titleArt: { sunset: 'art/building_sunset.png', night: 'art/building_night.png' },
@@ -57,21 +63,15 @@ window.GAME = {
      Fotoğraflar hazır olunca:  photo: 'photos/musa_{expr}.png'  (musa_mutlu.png ...)
      Ya da her ifade için ayrı:  images: { mutlu: 'dosya.png', ... } */
   chars: {
-    musa:     { name: 'Musa',          color: '#4a8fe0', hairStyle: 'short', hair: '#2b1d14', voice: 380 },
-    mehmet:   { name: 'Mehmet',        color: '#6b7a8f', hairStyle: 'thin',  hair: '#1a1a1a', voice: 240, wave: 'sine' },
-    selim:    { name: 'Selim',         color: '#c47a2c', hairStyle: 'cap',   hair: '#3b2a1a', voice: 300, wave: 'triangle' },
-    abdullah: { name: 'Abdullah',      color: '#2e7d5b', hairStyle: 'short', hair: '#111',    voice: 210, wave: 'triangle' },
-    agah:     { name: 'Agah',          color: '#d4a017', hairStyle: 'long',  hair: '#4a2c17', voice: 470 },
-    vecihi:   { name: 'Vecihi Hürkuş', color: '#e8772e', voice: 270,
-                images: { notr: P_+'vecihi_b.webp', mutlu: P_+'vecihi_b.webp', saskin: P_+'vecihi_b.webp',
-                          uzgun: P_+'vecihi_a.webp', gergin: P_+'vecihi_a.webp', dusunceli: P_+'vecihi_a.webp', kizgin: P_+'vecihi_a.webp' } },
-    nuri:     { name: 'Nuri Demirağ',  color: '#16897a', voice: 190, wave: 'sawtooth',
-                images: { notr: P_+'nuri_a.webp', mutlu: P_+'nuri_a.webp', saskin: P_+'nuri_a.webp',
-                          uzgun: P_+'nuri_b.webp', gergin: P_+'nuri_b.webp', dusunceli: P_+'nuri_b.webp', kizgin: P_+'nuri_b.webp' } },
-    ali:      { name: 'Ali Çelikten',  color: '#7a4fb3', voice: 230, wave: 'triangle', images: all7(P_+'ali_a.webp') },
-    ataturk:  { name: 'Atatürk',       color: '#2f3640', voice: 170, wave: 'triangle',
-                images: { notr: P_+'ataturk_b.webp', mutlu: P_+'ataturk_b.webp', dusunceli: P_+'ataturk_c.webp', saskin: P_+'ataturk_b.webp',
-                          kizgin: P_+'ataturk_c.webp', gergin: P_+'ataturk_c.webp', uzgun: P_+'ataturk_c.webp' } },
+    musa: { name: 'Musa', color: '#4a8fe0', voice: 380, images: ST('musa') },
+    mehmet: { name: 'Mehmet', color: '#6b7a8f', voice: 240, wave: 'sine', images: ST('mehmet') },
+    selim: { name: 'Selim', color: '#c47a2c', voice: 300, wave: 'triangle', images: ST('selim') },
+    abdullah: { name: 'Abdullah', color: '#2e7d5b', voice: 210, wave: 'triangle', images: ST('abdullah') },
+    agah: { name: 'Agah', color: '#d4a017', voice: 470, images: ST('agah') },
+    vecihi:   { name: 'Vecihi Hürkuş', color: '#e8772e', voice: 270, images: HI('vecihi', true) },
+    nuri:     { name: 'Nuri Demirağ',  color: '#16897a', voice: 190, wave: 'sawtooth', images: HI('nuri', true) },
+    ali:      { name: 'Ali Çelikten',  color: '#7a4fb3', voice: 230, wave: 'triangle', images: HI('ali', false) },
+    ataturk:  { name: 'Atatürk',       color: '#2f3640', voice: 170, wave: 'triangle', images: HI('ataturk', false) },
     mudur:    { name: 'Müdür',         color: '#5b6577', hairStyle: 'thin',  hair: '#9a9a9a', voice: 140 }
   },
   phoneSender: { mehmet: 'Bilinmeyen numara' },
@@ -83,19 +83,19 @@ window.GAME = {
     koridor_los: { label: 'Loş koridor',  img: 'art/koridor_aksam.jpg' },
     sinif_sabah: { label: 'Sabah, boş sınıf', img: 'art/sinif.png', filter: 'brightness(.86) saturate(.8) hue-rotate(-6deg) contrast(1.04)' },
     sinif:     { label: '9-B sınıfı',    img: 'art/sinif.png' },
-    kantin:    { label: 'Kantin',        css: 'linear-gradient(180deg,#f3e6cf 0 58%,#b98b5e 58%)' },
-    mudurluk:  { label: 'Müdür odası',   css: 'linear-gradient(180deg,#cfd8e3 0 62%,#6b4a32 62%)' },
+    giris:     { label: 'Okul girişi',   img: 'art/giris.jpg' },
+    aksam_sinif: { label: 'Akşam, boş sınıf', img: 'art/sinif.png', filter: 'brightness(.55) sepia(.35) saturate(.9) contrast(1.08)' },
     bahce:     { label: 'Okul bahçesi',  img: 'art/bahce.jpg' },
-    konferans: { label: 'Konferans salonu', img: 'art/konferans.jpg', css: 'linear-gradient(180deg,#3a2f45 0 22%,#8a6a52 22% 30%,#b33a3a 30% 70%,#5a3a2a 70%)' },
-    atolye:    { label: 'Atölye',        css: 'linear-gradient(180deg,#5a6470 0 60%,#3a3f45 60%)' },
-    yarisma:   { label: 'Yarışma salonu', css: 'linear-gradient(180deg,#26364d 0 30%,#d8dee8 30% 62%,#8c97a6 62%)' },
+    konferans: { label: 'Konferans salonu', img: 'art/konferans.jpg' },
+    atolye:    { label: 'Atölye (eski fizik sınıfı)', img: 'art/sinif.png', filter: 'sepia(.3) saturate(1.15) brightness(.9) hue-rotate(-8deg) contrast(1.05)' },
+    yarisma:   { label: 'Yarışma salonu', img: 'art/konferans.jpg', filter: 'brightness(1.08) saturate(1.1)' },
     sokak:     { label: 'Şehir merkezi, gece', img: 'art/sokak.jpg' },
     bos_sinif: { label: 'Boş sınıf',     img: 'art/sinif.png', filter: 'brightness(.32) saturate(.25) contrast(1.1)' }
   },
 
   /* Müzik. Senaryoda:  music okul / music huzun / music off  */
   music: {
-    baslik: 'art/muzik/baslik.mp3', baslik_gece: 'art/muzik/baslik.mp3',
+    baslik: 'art/muzik/menu.mp3', menu: 'art/muzik/menu.mp3', baslik_gece: 'art/muzik/baslik.mp3',
     okul: 'art/muzik/okul.mp3', huzun: 'art/muzik/huzun.mp3', gizem: 'art/muzik/gizem.mp3',
     yarisma: 'art/muzik/yarisma.mp3', iyi: 'art/muzik/iyi.mp3', kotu: 'art/muzik/kotu.mp3', agah: 'art/muzik/agah.mp3'
     /* gergin: 'art/muzik/gergin.mp3'   (bulununca ekleyin; şimdilik gergin sahneler sessiz) */
@@ -128,6 +128,7 @@ window.GAME = {
     prompt: 'Her sayfada bir kelime seç. Başvurun 10 kelimeden oluşacak. Kulüptekiler farklı kelimelerden hoşlanır.',
     rounds: 10,
     stickers: { vecihi: 'Vecihi', nuri: 'Nuri', ali: 'Ali' },
+    stickerFocus: { vecihi: 51, nuri: 47, ali: 43 },
     words: [
       {w:'motor',who:'vecihi'},{w:'perçin',who:'vecihi'},{w:'pervane',who:'vecihi'},{w:'prototip',who:'vecihi'},{w:'İngiliz anahtarı',who:'vecihi'},
       {w:'karbüratör',who:'vecihi'},{w:'hurda',who:'vecihi'},{w:'kaynak',who:'vecihi'},{w:'vida',who:'vecihi'},{w:'tezgâh',who:'vecihi'},
@@ -168,7 +169,7 @@ window.GAME = {
         'Yeni listelerde daha önce okulda hiç görülmemiş isimler de var. 9-B sınıfına gelen öğrencilerin adları, bazı öğretmenlere göre tuhaf biçimde tanıdık. Bir tarih öğretmenimiz, isimlerin bir kitaptan çıkmış gibi olduğunu söyledi ve gülümsedi.',
         'Bu hafta okulda yoğun bir program var: Kulüp başvuruları, bölge ön elemesi, öğrenci meclisi ve cuma günü büyük havacılık yarışması. Hafta, cuma akşamüstü son gün töreniyle kapanacak.'
       ],
-      notices: ['Havacılık kulübü başvuruları bu akşam sona eriyor.', 'Kantinde peynirli poğaça yine tükendi.', 'Müdür odasının camı yeni değiştirildi. Lütfen dikkat.']
+      notices: ['Havacılık kulübü başvuruları bu akşam sona eriyor.', 'Kantinde peynirli poğaça yine tükendi.', 'Okul girişinin camı yeni değiştirildi. Lütfen dikkat.']
     },
     2: {
       body: [
@@ -441,10 +442,10 @@ ataturk dusunceli "O zaman bilgiyi daha derin arayın, Vecihi. İmkânsız denen
 "Vecihi'nin yüzünde, sınıfa girdiğinden beri ilk kez gerçek bir gülümseme beliriyor."
 clear
 music okul
-bg kantin
-"Öğle arası. Kantin her zamanki gibi gürültülü."
-"Bir köşede Musa, ikinize yer ayırmış, el sallıyor."
-"Diğer köşede Vecihi, Nuri ve Ali bir masaya motor çizimleri yaymış, tartışıyor. Vecihi seni görünce yanındaki sandalyeyi çekiyor."
+bg bahce
+"Öğle arası. Bahçe her zamanki gibi kalabalık. Kantinden kaçan herkes burada."
+"Bir bankta Musa, ikinize yer ayırmış, el sallıyor."
+"Diğer tarafta, ağacın altındaki taş masada Vecihi, Nuri ve Ali motor çizimleri yaymış, tartışıyor. Vecihi seni görünce yanında yer açıyor."
 choice "Kimin yanına oturacaksın?"
   * "Musa'nın yanına." musa+1 flag:musa_masa -> g1_musa
   * "Efsanelerin masasına." vecihi+1 -> g1_efsane
@@ -463,7 +464,7 @@ nuri dusunceli "Teoride. Pratikte havada parçalanır."
 ali notr "Denemeden bilemeyiz, Nuri."
 vecihi mutlu "İşte! Ali beni anlıyor."
 "Bir süre çizimlerin üzerinde tartışıyorsunuz. Zamanın nasıl geçtiğini anlamıyorsun."
-"Göz ucuyla kantinin diğer köşesine bakıyorsun. Musa tek başına oturuyor, iki poğaçanın birine dokunmamış, telefonuna bakıyor."
+"Göz ucuyla bahçenin diğer tarafına bakıyorsun. Musa tek başına oturuyor, iki poğaçanın birine dokunmamış, telefonuna bakıyor."
 jump g1_kulup
 
 == g1_kulup
@@ -487,12 +488,12 @@ me "Ne bu?"
 vecihi mutlu "İlk prototip. Kanatları sabah gösterdiğim kavisli profille yaptım. Eğer uçarsa... teorim doğru demek."
 music yarisma
 vecihi gergin "Sen kuyruğundan tut, ben üç deyince bırak. Tamam mı? Bir... iki..."
-cutscene bahce_ucusu "Maket uçak havalanıyor. Bir tur, iki tur. Vecihi sevinçle bağırıyor. Sonra rüzgâr dönüyor ve uçak doğruca müdürün odasının camına çarpıyor."
+cutscene bahce_ucusu "Maket uçak havalanıyor. Bir tur, iki tur. Vecihi sevinçle bağırıyor. Sonra rüzgâr dönüyor ve uçak doğruca okul girişinin camına çarpıyor."
 vecihi saskin "Hayır hayır hayır hayır..."
 clear
 music off
-bg mudurluk
-"Beş dakika sonra ikiniz de müdürün odasındasınız. Yerde cam kırıkları. Masada maketin bir kanadı."
+bg giris
+"Beş dakika sonra ikiniz de okul girişindesiniz. Kapının yanındaki camlardan biri kırık, yerde cam kırıkları. Müdür elinde maketin bir kanadıyla bekliyor."
 mudur kizgin "Biri BENİM okul bahçemin üstünde izinsiz uçak uçurmuş. Ve BENİM camımı kırmış."
 show vecihi gergin
 mudur kizgin "Bu okulda kurallar var. Kuralları çiğneyenin cezası da var."
@@ -582,12 +583,14 @@ return
 == g2
 music off
 clear
-bg sinif_sabah
+bg giris
 news "2. Gün" "Kulüpler yaz dönemi üye listelerini açıklıyor."
 ?aware>=1&!flag:geri1 phone mehmet "Hey. Geri döndün. Bu sefer farklı mı olacak?"
 ?aware>=1 set geri1
 "Alarm çalmadan uyandın. Saat altı buçuk. Bir daha uyuyamadın."
-"Okula geldiğinde kapıyı hademe açıyor. Koridorlar boş. 9-B bomboş. Sabah ışığı sıraların üstüne yatmış."
+"Okula geldiğinde giriş kapısını hademe açıyor. Esneyerek. Senden başka kimse yok."
+bg sinif_sabah
+"Koridorlar boş. 9-B bomboş. Sabah ışığı sıraların üstüne yatmış."
 me "Erken gelmek böyle bir şeymiş demek. Bu kadar sessiz olduğunu bilmiyordum."
 "Kendi sırana oturuyorsun. Tahtada hâlâ dünkü cümle duruyor: 'Hayatta en hakiki mürşit ilimdir.'"
 me "Okulun son haftası ve sınıflar değişti. Hem de kimse nedenini bilmeden. Kimse de sormuyor. Bu normal mi?"
@@ -595,7 +598,7 @@ me "Bir de yeni gelenler. Vecihi, Nuri, Ali. Musa haklı. Bu isimleri bir yerden
 me "Tarih kitabında mı gördüm? Bir belgeselde mi? Ya da... daha önce bu sınıfta mı?"
 "Kendi sorunla kendin gülüyorsun. Ama gülüşün boş sınıfta biraz fazla yankılanıyor."
 music huzun
-?flag:vecihi_korudu me "Dün müdürün odasında ağzımdan çıkan şeye ben bile şaşırdım. 'Cezayı birlikte alırız.' Harçlığım gitti."
+?flag:vecihi_korudu me "Dün müdürün karşısında ağzımdan çıkan şeye ben bile şaşırdım. 'Cezayı birlikte alırız.' Harçlığım gitti."
 ?flag:vecihi_korudu me "Ama Vecihi'nin yüzü... Ona ilk kez biri yardım etmiş gibi bakıyordu."
 ?flag:vecihi_korudu me "'Ortak' dedi bana. Bir günde. Bazı insanlar bunu söylemek için yıllar bekler."
 ?flag:vecihi_ihbar me "Dün doğruyu söyledim. Uçağı Vecihi uçurdu. Camı Vecihi kırdı. Ben yalan söylemedim."
@@ -603,7 +606,7 @@ music huzun
 ?flag:vecihi_ihbar "Müdürün gülümsemesi gözünün önüne geliyor. 'İleride işimize yarayacaksın.' Göğsündeki ağırlık hâlâ orada. Biraz daha küçülmüş. Bu da ayrıca rahatsız edici."
 ?flag:musa_masa me "Musa yine poğaça aldı. Dört yıldır. Peynirli. Hiç sormadan."
 ?flag:musa_masa me "Bazen o olmasa bu okulda ne yapardım bilmiyorum. Bunu ona hiç söylemedim. Söylesem kafası büyür."
-?!flag:musa_masa me "Musa dün kantinde tek başına oturdu. İki poğaça almıştı. Biri benimdi."
+?!flag:musa_masa me "Musa dün bahçede, bankta tek başına oturdu. İki poğaça almıştı. Biri benimdi."
 ?!flag:musa_masa me "Bir şey demedi. Musa hiçbir zaman bir şey demez. Bu daha kötü."
 me "Neyse. Kafamı boşaltmam lazım. Biraz yürüyeyim."
 music gizem
@@ -747,7 +750,7 @@ musa mutlu "Gerçekten mi? Tamam! Söz, hiçbir şeye dokunmayacağım!"
 vecihi notr "...Peki. Ama çöp kutusu yakmak yok."
 clear
 bg atolye
-"Okulun atölyesi. Yağ, metal ve eski kahve kokusu. Duvarlarda yarım kalmış projeler."
+"Okulun atölyesi: sıraları duvara itilmiş eski bir fizik sınıfı. Yağ, metal ve eski kahve kokusu. Masalarda yarım kalmış projeler."
 "Köşede bir çocuk yere uzanmış, bir pervanenin altında bir şeyle uğraşıyor."
 selim mutlu "Selim! Atölyenin demirbaşıyım. Burada yaşıyorum sayılır."
 selim notr "Kurallar basit: Bir şey kırarsanız ben tamir ederim. Ben bir şey kırarsam kimseye söylemezsiniz."
@@ -783,7 +786,7 @@ musa notr "Sorun değil. Gerçekten. Zaten bugün ödevim vardı."
 "Musa gülümsüyor, ama gözleri gülmüyor. Çantasını alıp yalnız çıkıyor. Kapıda bir an durup arkasına bakıyor, sonra gidiyor."
 clear
 bg atolye
-"Okulun atölyesi. Yağ, metal ve eski kahve kokusu."
+"Atölye, yani eski fizik sınıfı. Yağ, metal ve eski kahve kokusu."
 selim notr "Selim. Atölyenin demirbaşıyım. Musa gelmedi mi? Hep birlikte gezersiniz sanıyordum."
 me "Bugün işi varmış."
 selim dusunceli "Hm. Yarım saat önce bahçede tek başına oturuyordu. Ama tamam."
@@ -801,7 +804,7 @@ clear
 bg koridor
 news "3. Gün" "Bölge ön elemesi bugün. Okulun takımları sırayla jüriye çıkacak."
 bg yarisma
-"Spor salonu bir hangara çevrilmiş. Her takımın masasında bir uçak modeli. Hava gerginlik kokuyor."
+"Konferans salonu bir hangara çevrilmiş. Her takımın masasında bir uçak modeli. Hava gerginlik kokuyor."
 "Salonun en ucundaki masada tek bir kişi var. Agah. Masasının üstünde elle yazılmış bir tabela: 'Reddedilenler Takımı'."
 show agah gergin
 agah gergin "Sonunda bir takımım var! Tek üyesi benim, ama sayılır!"
@@ -864,7 +867,7 @@ vecihi saskin "Ben... evet. Benim. Kavisli profil benim fikrim."
 "Salondan ilk alkış geliyor. Sonra bir tane daha. Sonra herkes."
 show ataturk mutlu
 "Salonun en arkasında Atatürk ayakta alkışlıyor. Sonra sınıfına döner gibi yanınızdaki öğrencilere dönüyor."
-ataturk notr "Bakın gençler. Bugün burada ne gördünüz? Kimsenin ciddiye almadığı bir çocuğun, sesini bulduğunu gördünüz."
+ataturk kararli "Bakın gençler. Bugün burada ne gördünüz? Kimsenin ciddiye almadığı bir çocuğun, sesini bulduğunu gördünüz."
 ataturk mutlu "Hep söylerim: Cesaretimizi takviye ve idame eden sizsiniz. Yani bizi ayakta tutan, umudumuzu diri tutan sizlersiniz."
 ataturk dusunceli "Bugün Vecihi bunu gösterdi. Ama bir de onu sahneye çıkaran arkadaşı."
 "Göz göze geliyorsunuz. Hafifçe başını eğip selam veriyor."
@@ -903,6 +906,8 @@ choice "Onu takip edecek misin?"
   * "Boş ver. Eve git." -> g3_gece
 
 == g3_mehmet
+bg giris
+"Mehmet giriş kapısından çıkıyor. On saniye bekleyip arkasından çıkıyorsun."
 bg sokak
 "Mehmet okuldan çıkıp şehir merkezine doğru yürüyor. Mesafeni koruyorsun."
 "Yol uzun sürüyor. Hava kararıyor. Bir ara ince bir yağmur başlıyor; vitrin ışıkları ıslak asfaltta uzayıp gidiyor."
@@ -1346,8 +1351,8 @@ jump g4_sponsor
 == g4_sponsor
 music off
 clear
-bg mudurluk
-"Akşam. Müdür seni odasına çağırıyor. Cam yenilenmiş."
+bg aksam_sinif
+"Akşam. Okul boşalmış. Müdür seni boş bir sınıfa çağırıyor ve kapıyı arkandan kapatıyor."
 mudur mutlu "{name}, otur lütfen. Çay?"
 mudur notr "Sana bir haberim var. Büyük bir şirket okulumuzun yarışma takımlarına sponsor oluyor. Ciddi bir bütçe."
 mudur notr "Normalde bu para bütün kulüpler arasında eşit paylaştırılır. Kurallar böyle."
@@ -1524,19 +1529,19 @@ agah mutlu "Bir saniye uçtum! Kayıtlara geçsin!"
 clear
 show ataturk notr
 music iyi
-ataturk notr "Vecihi Hürkuş. Sahneye gelir misin?"
+ataturk kararli "Vecihi Hürkuş. Sahneye gelir misin?"
 show vecihi saskin
 vecihi saskin "Ben mi?"
 ataturk notr "Bu hafta bu okulda herkes seni ikinci gördü. Ön elemede ikinci, kaptanlıkta ikinci, sıralamada ikinci."
 ataturk mutlu "Ben görmedim. İlk günden beri görmedim."
-ataturk notr "Gelecek yıldan itibaren kendi takımın var, Vecihi. Kendi atölyen, kendi tasarımların. Sponsorun da benim."
+ataturk kararli "Gelecek yıldan itibaren kendi takımın var, Vecihi. Kendi atölyen, kendi tasarımların. Sponsorun da benim."
 "Vecihi bir şey söyleyemiyor. Ağzını açıyor, kapatıyor."
 show nuri mutlu
 nuri mutlu "Ve ortağın da ben. Sana fabrika sözü vermiştim, hatırlıyor musun? İlk günden."
 nuri notr "Fabrikamda üretilecek ilk uçak senin tasarımın olacak. Kavisli kanatlarıyla."
 vecihi mutlu "Hep ikinciydim. Sınavlarda, yarışmalarda, her yerde."
 vecihi mutlu "Ama bu sefer... bu sefer biri beni seçti. Hayır. İki kişi seçti."
-vecihi notr "Hayır. Üç kişi. {name}. Sen beni o müdürün odasında ilk günden seçtin."
+vecihi notr "Hayır. Üç kişi. {name}. Sen beni o kırık camın önünde ilk günden seçtin."
 vecihi mutlu "İlk uçağımın adını sen koy. Sen olmasaydın bu sahne olmazdı."
 choice "Vecihi'nin ilk uçağının adı ne olsun?"
   * "Ortak" flag:ucak_ortak -> e_good_2
@@ -1589,11 +1594,11 @@ bg sinif
 show ataturk notr
 ataturk notr "Çocuklar. Bu yılın son dersi. Size uzun bir nutuk atmayacağım, merak etmeyin."
 ataturk dusunceli "Sadece size bir şey okumak istiyorum. Belki şimdi tam anlamazsınız. Büyüdükçe daha iyi anlayacaksınız."
-ataturk notr "'Ey Türk gençliği! Birinci vazifen, Türk istiklalini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir.'"
+ataturk kararli "'Ey Türk gençliği! Birinci vazifen, Türk istiklalini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir.'"
 ataturk dusunceli "Vazife kelimesi sizi korkutmasın. Bu, birilerinin size verdiği bir emir değil. Birbirinize verdiğiniz bir söz."
 ataturk notr "Bu hafta birbirinizi korudunuz. Ali'yi, Vecihi'yi, Musa'yı, Abdullah'ı. İşte vazife bu. Küçük başlar, büyür."
 "Tebeşiri alıp tahtaya, ilk günkü cümlenin altına tek bir satır daha yazıyor."
-ataturk mutlu "'İstikbal göklerdedir.'"
+ataturk kararli "'İstikbal göklerdedir.'"
 ataturk notr "Gelecek göklerde, çocuklar. Sizin uçaklarınızda, sizin hayallerinizde. Ama oraya kimse tek başına uçmaz. Bunu bu hafta hepiniz öğrendiniz."
 ?flag:ucak_ortak headline "Hürkuş-Demirağ yapımı 'Ortak' ilk uçuşunu tamamladı"
 ?flag:ucak_9b headline "Hürkuş-Demirağ yapımı '9-B' ilk uçuşunu tamamladı"
@@ -1652,7 +1657,7 @@ clear
 bg atolye
 "Tören bittikten sonra telefonun titriyor."
 phone mehmet "Atölyeye gel. Bir kereliğine. Abdullah'a söyleme."
-"Yeni atölyeleri okulun arkasındaki eski bir depoda. Tezgâhlar, aletler, yarım projeler. Selim'in tezgâhı köşede."
+"Yeni atölyeleri koridorun sonundaki boş bir sınıf. Tezgâhlar, aletler, yarım projeler. Selim'in tezgâhı köşede."
 show mehmet notr
 mehmet notr "Geldin. Gelmeyebilirdin. Bazı zaman çizelgelerinde gelmiyorsun."
 me "Yine şu zaman çizelgesi lafı."
@@ -1825,15 +1830,15 @@ window.GAME.night0 = {
       'Yirminci yüzyılın başında uçak, dünyanın en yeni ve en cesur icatlarından biriydi. İlk motorlu uçuşlardan yalnızca birkaç yıl sonra, Osmanlı Devleti de havacılığa yatırım yapmaya başladı.',
       '1912 yılında İstanbul\'da Yeşilköy\'de bir havacılık okulu açıldı. Burada yetişen ilk pilotlar, çoğu zaman eski ve bakımsız uçaklarla, büyük tehlikeleri göze alarak uçtu.',
       'Bu ünitede, imkânsız görüneni deneyen üç öncüyü tanıyacaksınız: kendi uçağını yapan bir pilot, bir uçak fabrikası kuran bir girişimci ve ilk siyahi askerî pilotlardan biri olan bir havacı.' ] },
-    { no: 113, title: 'Vecihi Hürkuş', img: 'art/chars/vecihi_b.webp', text: [
+    { no: 113, title: 'Vecihi Hürkuş', img: 'art/book/vecihi_b.webp', text: [
       'Vecihi Hürkuş 1896\'da İstanbul\'da doğdu. Birinci Dünya Savaşı\'nda ve Kurtuluş Savaşı\'nda pilot olarak görev yaptı.',
       'Savaştan sonra İzmir\'de, hurdaya ayrılmış uçakların parçalarını da kullanarak kendi uçağını tasarladı. Vecihi K-VI adını verdiği bu uçak, Türkiye\'de tasarlanıp yapılan ilk uçak olarak kabul edilir. 1925\'in ocak ayında bu uçakla havalandı.',
       'Ancak uçuş için resmî izin almadığı için ceza aldı. Hürkuş yılmadı; sonraki yıllarda yeni uçaklar tasarladı ve bir sivil havacılık okulu kurdu.' ] },
-    { no: 114, title: 'Nuri Demirağ', img: 'art/chars/nuri_a.webp', text: [
+    { no: 114, title: 'Nuri Demirağ', img: 'art/book/nuri_a.webp', text: [
       'Nuri Demirağ 1886\'da Sivas\'ın Divriği ilçesinde doğdu. Demiryolu yapımında üstlendiği işlerle tanındı; soyadı da bu demir yollarından gelir.',
       '1930\'larda İstanbul\'da bir uçak fabrikası kurdu ve Yeşilköy\'de bir havaalanı yaptırdı. Fabrikada Nu.D.36 adlı bir eğitim uçağı ile Nu.D.38 adlı bir yolcu uçağı üretildi.',
       'Beklediği siparişleri alamayan fabrika bir süre sonra kapandı. Yine de Demirağ, Türkiye\'de özel havacılık sanayisinin ilk büyük girişimcisi olarak hatırlanır.' ] },
-    { no: 115, title: 'Ali Çelikten', img: 'art/chars/ali_a.webp', text: [
+    { no: 115, title: 'Ali Çelikten', img: 'art/book/ali_a.webp', text: [
       'Ali Çelikten 1883\'te İzmir\'de, Afrika kökenli bir ailede doğdu. Gençliğinde denizcilik yaptı.',
       'Daha sonra havacılık eğitimi aldı ve Osmanlı ordusunda pilot oldu. Bugün dünyanın ilk siyahi askerî pilotlarından biri olarak anılır.',
       'Önyargılarla dolu bir dönemde, kendini sözle değil işiyle kanıtladı. Hikâyesi, cesaretin her zaman yüksek sesle konuşmadığını hatırlatır.' ] },
@@ -1906,7 +1911,7 @@ window.GAME.night0 = {
   bg: 'art/oda.jpg',
   creditsSong: 'art/jenerik.mp3',
   credits: [
-    ['', 'Havacılıkta 5 Gece'],
+    ['', 'Pır Pır Havacılık Kulübü'],
     ['Yapım', 'Melikgazi Belediyesi Mehmet Altun Havacılık ve Uzay Bilimleri Mesleki Teknik Anadolu Lisesi', 'big'],
     ['Hikâye', 'Selim Cıngıllıoğlu · Musa Berk Demir'],
     ['Oyuncular', 'Selim Cıngıllıoğlu · Mehmet Emin Bozkurt · Agah Efe Bozkaya · Abdullah Arık · Musa Berk Demir'],

@@ -133,6 +133,7 @@ function photoFor(ch, expr){
 }
 function drawSpr(speaker){
   const box = $('#sprites'), ids = Object.keys(S.spr), e = erasure();
+  box.dataset.n = ids.length;
   box.querySelectorAll('.spr').forEach(el => { if (!S.spr[el.dataset.id]) el.remove(); });
   ids.forEach((id, i) => {
     const s = S.spr[id], ch = G.chars[id] || {};
@@ -673,8 +674,8 @@ function summerNight(file){
     if (bgA) { const b = bgA; let v = b.volume; const f = setInterval(() => { v -= .06; if (v <= 0) { clearInterval(f); b.pause(); } else b.volume = v; }, 120); } try { out.gain.linearRampToValueAtTime(0, ac.currentTime + 1.5); setTimeout(() => ac.close(), 1800); } catch(e) {} } };
 }
 function night0(){
-  const N = G.night0; mode = 'overlay'; Music.stop();
-  let page = 0, math = false, phoneOpen = false, unread = 0, bi = 0, ended = false, testDone = false, capDone = null;
+  const N = G.night0; mode = 'overlay'; Music.play('menu');
+  let page = 0, math = false, phoneOpen = false, unread = 0, shown = 0, bi = 0, ended = false, testDone = false, capDone = null;
   const ans = {}, msgs = [], timers = [];
   const amb = summerNight(N.ambience); let clock = null;
   const scene = `<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
@@ -701,13 +702,14 @@ function night0(){
     + '<div class="n0-hw">' + esc(N.homework) + '</div>'
     + '<div class="n0-book" id="n0book"></div>'
     + '<button class="n0-notif" id="n0notif" data-act="ph" hidden></button>'
-    + '<div class="n0-phone" id="n0phone" hidden><div class="gc"><div class="gc-top"><div class="gc-av">A</div><div><b>' + esc(N.chatTitle) + '</b><small id="n0mem">' + esc(N.chatMembers) + '</small></div></div>'
-    + '<div class="gc-list" id="n0list"></div><div class="gc-foot"><button class="btn" data-act="bk">Kitaba dön</button></div></div></div>'
+    + '<div class="n0-phone" id="n0phone" hidden><div class="gc" data-act="nx"><div class="gc-top"><div class="gc-av">A</div><div><b>' + esc(N.chatTitle) + '</b><small id="n0mem">' + esc(N.chatMembers) + '</small></div></div>'
+    + '<div class="gc-list" id="n0list"></div><div class="gc-foot" id="n0foot"></div></div></div>'
     + '<div class="n0-cap" id="n0cap" data-act="cap" hidden></div><div class="n0-dark" id="n0dark"></div></div>', 'bare', {
       pg: b => { page = +b.dataset.p; book(); },
       ans: b => { ans[b.dataset.q] = +b.dataset.a; book(); if (!testDone && Object.keys(ans).length === N.quiz.length) { testDone = true; check(); } },
-      ph: () => { phoneOpen = true; unread = 0; $('#n0notif').hidden = true; $('#n0phone').hidden = false; chat(); },
-      bk: () => { phoneOpen = false; $('#n0phone').hidden = true; },
+      ph: () => { phoneOpen = true; $('#n0notif').hidden = true; $('#n0phone').hidden = false; if (!shown && msgs.length) shown = 1; chat(); },
+      nx: () => { if (shown < msgs.length) { shown++; const m = msgs[shown - 1]; if (m[0] !== 'sys') Blip.play(m[0] === 'me' ? 520 : 700, 'sine'); chat(); check(); } },
+      bk: () => { phoneOpen = false; $('#n0phone').hidden = true; const left = unreadCount(); if (left) notif(N.chatTitle + ' · ' + left + ' okunmamış mesaj', 'Okumaya devam etmek için dokun'); },
       cap: () => { if (capDone) { const f = capDone; capDone = null; f(); } },
       ann: () => { const f = capDone; capDone = null; if (f) f(); }
     }, false);
@@ -737,21 +739,27 @@ function night0(){
     const me = who === 'me', ch = G.chars[who] || {}, prev = msgs[k - 1], same = prev && prev[0] === who;
     return '<div class="gc-m' + (me ? ' me' : '') + (same ? ' cont' : '') + '">' + (!me && !same ? '<b style="color:' + (ch.color || '#555') + '">' + esc(ch.name || who) + '</b>' : '') + '<span>' + esc(interp(text)) + '</span></div>';
   };
-  const chat = () => { const l = $('#n0list'); if (!l) return; l.innerHTML = msgs.length ? msgs.map(bub).join('') : '<div class="gc-sys">Henüz mesaj yok.</div>'; l.scrollTop = l.scrollHeight; };
+  const unreadCount = () => msgs.slice(shown).filter(m => m[0] !== 'sys').length;
+  const chat = () => { const l = $('#n0list'), f = $('#n0foot'); if (!l) return;
+    l.innerHTML = shown ? msgs.slice(0, shown).map(bub).join('') : '<div class="gc-sys">Henüz mesaj yok.</div>'; l.scrollTop = l.scrollHeight;
+    const more = shown < msgs.length;
+    f.innerHTML = (more ? '<span>Devam etmek için dokun</span>' : '<span>' + (bi < N.bursts.length ? 'Yeni mesaj bekleniyor…' : '') + '</span>')
+      + '<button class="btn' + (more ? ' ghost' : '') + '" data-act="bk">Kitaba dön</button>'; };
   const notif = (title, preview, act) => { const n = $('#n0notif'); if (!n) return; n.dataset.act = act || 'ph';
     n.innerHTML = '<b>' + esc(title) + '</b><span>' + esc(preview) + '</span>'; n.hidden = false; n.classList.remove('pulse'); void n.offsetWidth; n.classList.add('pulse'); };
   const deliver = () => {
     if (ended || bi >= N.bursts.length) return;
     const b = N.bursts[bi++]; if (bi >= N.bursts.length) timers.push(setTimeout(check, 6000)); msgs.push(...b); Blip.play(700, 'sine');
-    if (phoneOpen) chat(); else { unread += b.filter(m => m[0] !== 'sys').length; const last = b[b.length - 1];
-      notif(N.chatTitle + ' · ' + unread + ' yeni mesaj', ((G.chars[last[0]] || {}).name || (last[0] === 'me' ? 'Sen' : '')) + ': ' + interp(last[1])); }
+    if (phoneOpen) { if (!shown) shown = 1; chat(); } else { const last = b[b.length - 1];
+      notif(N.chatTitle + ' · ' + unreadCount() + ' yeni mesaj', ((G.chars[last[0]] || {}).name || (last[0] === 'me' ? 'Sen' : '')) + ': ' + interp(last[1])); }
   };
   timers.push(setTimeout(() => { deliver(); timers.push(setInterval(deliver, N.every * 1000)); }, N.firstAfter * 1000));
-  const check = () => { if (!ended && testDone && bi >= N.bursts.length) { ended = true; timers.push(setTimeout(midnight, 1400)); } };
+  const check = () => { if (!ended && testDone && bi >= N.bursts.length && shown >= msgs.length) { ended = true; timers.push(setTimeout(midnight, 1400)); } };
   const cap = (t, auto) => new Promise(res => { const c = $('#n0cap'); c.textContent = t; c.hidden = false; capDone = () => { c.hidden = true; res(); }; if (auto) timers.push(setTimeout(() => { if (capDone) capDone(); capDone = null; }, auto)); });
   const wait = ms => new Promise(r => timers.push(setTimeout(r, ms)));
   async function midnight(){
     timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+    Music.stop();
     let played = false;
     if (N.clockSound && Blip.on) { try { clock = new Audio(N.clockSound); clock.loop = true; clock.volume = .9; clock.play().catch(() => {}); played = true; } catch(err) {} }
     if (!played) for (let k = 0; k < 12; k++) bell(k * 0.9);
@@ -791,8 +799,9 @@ function poem(){
     const by = who.map(k => shuffle(cfg.words.filter(w => w.who === k)).slice(0, 4));
     page = shuffle([].concat(...by)).slice(0, 10);
   };
-  const sticker = k => { const ch = G.chars[k] || {}, src = photoFor(ch, 'mutlu');
-    return '<div class="stk' + (hop === k ? ' hop' : '') + '"><div class="stk-pic">' + (src ? '<img alt="" src="' + esc(src) + '">' : face(k, 'mutlu')) + '</div><span>' + esc(cfg.stickers[k]) + '</span></div>'; };
+  const sticker = k => { const ch = G.chars[k] || {}, foc = (cfg.stickerFocus || {})[k], src = photoFor(ch, foc ? 'notr' : 'mutlu');
+    const st = foc ? ' style="height:480%;transform:translate(-' + foc + '%,-13%)"' : '';
+    return '<div class="stk' + (hop === k ? ' hop' : '') + '"><div class="stk-pic">' + (src ? '<img alt="" src="' + esc(src) + '"' + st + '>' : face(k, 'mutlu')) + '</div><span>' + esc(cfg.stickers[k]) + '</span></div>'; };
   const render = () => overlay('<div class="nb-desk"><div class="nb"><div class="nb-tabs"><i></i><i></i><i></i></div>'
     + '<div class="nb-left"><div class="nb-title">' + esc(cfg.title) + '</div><div class="nb-hint">' + esc(cfg.prompt) + '</div><div class="stks">' + who.map(sticker).join('') + '</div></div>'
     + '<div class="nb-ribbon"></div>'

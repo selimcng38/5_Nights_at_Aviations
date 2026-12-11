@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Havacılıkta 5 Gece</title>
+<title>Pır Pır Havacılık Kulübü</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Pixelify+Sans:wght@700&family=Silkscreen:wght@700&family=Caveat:wght@500;700&family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -23,11 +23,11 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 #stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
 #bg{position:absolute;inset:0;transition:background .6s}
 #bglabel{position:absolute;left:12px;top:58px;font-size:12px;color:#fff;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:4px;z-index:2}
-#sprites{position:absolute;left:0;right:0;bottom:90px;height:calc(100% - 150px);display:flex;justify-content:center;align-items:flex-end;gap:1vw;padding:0 3vw;pointer-events:none}
+#sprites{position:absolute;left:0;right:0;bottom:-10%;height:calc(110% - 22px);display:flex;justify-content:center;align-items:flex-end;gap:1vw;padding:0 3vw;pointer-events:none}
 .spr{height:100%;flex:0 0 auto;margin:0 -3vw;display:flex;align-items:flex-end;justify-content:center;transition:filter .3s,opacity .8s,transform .3s;animation:pop .35s ease-out}
 .spr svg{height:100%;width:auto;max-width:100%;aspect-ratio:2/3}
 .spr img{height:100%;width:auto;max-width:none;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
-.spr[data-id=nuri] img{transform:scale(1.2);transform-origin:50% 100%}
+#sprites[data-n="3"] .spr img{height:88%}#sprites[data-n="4"] .spr img{height:74%}
 .spr.dim{filter:brightness(.62) saturate(.7)}
 .spr.talk{transform:translateY(-8px)}
 @keyframes pop{from{opacity:0;transform:translateY(24px)}}
@@ -224,7 +224,8 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 .n0-notif b{color:var(--blue);font-size:14px}.n0-notif span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px}
 .n0-notif.pulse{animation:notif .5s ease-out}@keyframes notif{from{transform:translateY(-30px);opacity:0}}
 .n0-phone{position:absolute;right:4%;top:50%;transform:translateY(-50%);z-index:2;width:min(400px,calc(100% - 24px));height:min(88%,720px)}
-.n0-phone .gc{width:100%;height:100%;cursor:default}
+.n0-phone .gc{width:100%;height:100%;cursor:pointer}
+.n0-phone .gc-foot{gap:12px;justify-content:space-between;padding:10px 14px}.n0-phone .gc-foot .btn{flex:0 0 auto}
 .n0-cap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;width:min(900px,calc(100% - 24px));background:rgba(255,255,255,.96);border-top:5px solid var(--blue);border-radius:14px;padding:18px 22px;font-size:18px;font-style:italic;color:var(--ink);cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.4)}
 .n0-ann{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:14px}
 .n0-dark{position:absolute;inset:0;z-index:6;background:#000;opacity:0;pointer-events:none;transition:opacity 4s}.n0-dark.on{opacity:1}
@@ -244,7 +245,7 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 #title{position:absolute;inset:0;z-index:7;background:#2d1b5a;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;color:#fff;text-align:center;padding:6vh 20px 4vh;overflow:auto}
 #tcv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;z-index:-1}
 #title .top,#title .bottom{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
-#title h1{font:700 clamp(40px,8.5vw,104px)/.95 'Pixelify Sans',Archivo,sans-serif;margin:0;letter-spacing:.02em;color:#fff;text-shadow:5px 5px 0 var(--blue),0 12px 26px rgba(13,42,82,.45)}
+#title h1{font:700 clamp(30px,6.2vw,82px)/.95 'Pixelify Sans',Archivo,sans-serif;margin:0;letter-spacing:.02em;color:#fff;text-shadow:5px 5px 0 var(--blue),0 12px 26px rgba(13,42,82,.45)}
 #title .sub{font-size:18px;max-width:36ch;text-wrap:balance;margin:0;font-weight:600;text-shadow:0 2px 6px rgba(45,27,90,.8)}
 #title .menu{display:flex;flex-direction:column;gap:10px;width:min(300px,100%)}
 #title .menu button{background:rgba(255,255,255,.96);color:var(--blue);border:0;border-radius:6px;padding:12px;font-weight:800;font-size:17px;min-height:50px;box-shadow:0 5px 0 var(--blue)}
@@ -260,9 +261,10 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 #stage.rw #bg,#stage.rw #sprites{animation:rw .8s}
 @keyframes rw{40%{filter:invert(1) hue-rotate(180deg) blur(3px)}}
 @media(max-width:600px){
+  #title h1{font-size:12.5vw}
   #box{min-height:130px;padding:26px 16px 18px}#text{font-size:16px}
   .btns button{padding:7px 10px;font-size:13px;min-height:38px}
-  #sprites{bottom:80px;height:calc(100% - 260px)}.spr{margin:0 -10vw}.spr{max-width:42%}
+  #sprites{bottom:-4%;height:calc(104% - 120px)}.spr{margin:0 -22vw;max-width:none}#sprites[data-n="2"] .spr img{height:84%}#sprites[data-n="3"] .spr img{height:64%}#sprites[data-n="4"] .spr img{height:54%}#sprites[data-n="3"] .spr,#sprites[data-n="4"] .spr{margin:0 -16vw}
   #choices{padding-bottom:170px}.opt{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
