@@ -89,7 +89,7 @@ window.GAME = {
     konferans: { label: 'Konferans salonu', img: 'art/konferans.jpg' },
     atolye:    { label: 'Atölye (eski fizik sınıfı)', img: 'art/sinif.png', filter: 'sepia(.3) saturate(1.15) brightness(.9) hue-rotate(-8deg) contrast(1.05)' },
     yarisma:   { label: 'Yarışma salonu', img: 'art/konferans.jpg', filter: 'brightness(1.08) saturate(1.1)' },
-    sokak:     { label: 'Kilim Sosyal Bilimler Lisesi, gece', img: 'art/sokak.jpg' },
+    sokak:     { label: 'Komşu okul, gece', img: 'art/sokak.jpg' },
     bos_sinif: { label: 'Boş sınıf',     img: 'art/sinif.png', filter: 'brightness(.32) saturate(.25) contrast(1.1)' }
   },
 
@@ -488,7 +488,7 @@ me "Ne bu?"
 vecihi mutlu "İlk prototip. Kanatları sabah gösterdiğim kavisli profille yaptım. Eğer uçarsa... teorim doğru demek."
 music yarisma
 vecihi gergin "Sen kuyruğundan tut, ben üç deyince bırak. Tamam mı? Bir... iki..."
-cutscene bahce_ucusu "Maket uçak havalanıyor. Bir tur, iki tur. Vecihi sevinçle bağırıyor. Sonra rüzgâr dönüyor ve uçak doğruca okul girişinin camına çarpıyor."
+"Maket uçak havalanıyor. Bir tur, iki tur. Vecihi sevinçle bağırıyor. Sonra rüzgâr dönüyor ve uçak doğruca okul girişinin camına çarpıyor."
 vecihi saskin "Hayır hayır hayır hayır..."
 clear
 music off
@@ -912,7 +912,7 @@ bg sokak
 "Mehmet okuldan çıkıp ana caddeye doğru yürüyor. Mesafeni koruyorsun."
 "Yol uzun sürüyor. Hava kararıyor. Sonra yanağına soğuk bir şey değiyor."
 "Kar. Haziranın yirmi üçünde, kar yağıyor. Yoldan geçenlerin hiçbiri başını kaldırıp bakmıyor bile."
-"Mehmet komşu okulun, Kilim Sosyal Bilimler Lisesi'nin önünde duruyor. Lambanın altındaki bankta biri onu bekliyor. Bir çam ağacının arkasına saklanıp izliyorsun."
+"Mehmet iki sokak ötedeki komşu okulun önünde duruyor. Lambanın altındaki bankta biri onu bekliyor. Bir çam ağacının arkasına saklanıp izliyorsun."
 "Bekleyen çocuğun üstünde o okulun forması var. Takım kaptanı. Bugün ön elemede yüksek puan alan takımın kaptanı."
 "Mehmet dosyayı masaya bırakıyor. Kaptan dosyayı açıp göz gezdiriyor, başını sallıyor ve masanın altından bir zarf uzatıyor."
 "Dosyanın kapağı bir an açık kalıyor. İçinde bir uçak çizimi. Bugün jürinin çok beğendiği o rakip uçak."
@@ -1491,7 +1491,7 @@ jump g5_yarisma
 music yarisma
 clear
 "Yarışma başlıyor. Salon nefesini tutmuş."
-cutscene yarisma "Takımın uçağı pistten havalanıyor. Bütün salon nefesini tutuyor. Uçak süzülüyor, dönüyor ve kusursuz bir inişle yere değiyor."
+"Takımın uçağı pistten havalanıyor. Bütün salon nefesini tutuyor. Uçak süzülüyor, dönüyor ve kusursuz bir inişle yere değiyor."
 ?flag:musa_cikti "Uçuştan hemen önce kumandada tuhaf bir arıza çıkmıştı. Biri kabloları gevşetmişti."
 ?flag:musa_cikti "Ama yönetim hemen bir teknisyen gönderdi. Arıza son anda düzeltildi."
 ?flag:musa_cikti "Sabotaj işe yaramadı. Kimin yaptığını tahmin ediyorsun. Ama yönetim seni koruyor. Artık seni korumak zorundalar."
@@ -1515,7 +1515,7 @@ ending
 music iyi
 clear
 bg bahce
-cutscene son_gun "Son gün töreni. Bütün sınıf sahnede. Kupanın üstünde tek bir isim değil, takımın adı yazıyor."
+"Son gün töreni. Bütün sınıf sahnede. Kupanın üstünde tek bir isim değil, takımın adı yazıyor."
 "Akşamüstü. Son gün töreni. Okulun bahçesi süslenmiş, sandalyeler dizilmiş, karneler masada."
 "Abdullah'ın kanıtları sayesinde bütçedeki usulsüzlük ortaya çıktı. Para geri döndü. Eşit eğitim programı başladı."
 show agah mutlu
@@ -1620,7 +1620,7 @@ end good
 music huzun
 clear
 bg bahce
-cutscene son_gun_notr "Son gün töreni. Herkes sahnede, ama gruplar ayrı ayrı duruyor."
+"Son gün töreni. Herkes sahnede, ama gruplar ayrı ayrı duruyor."
 "Akşamüstü. Son gün töreni. Bahçe süslenmiş. Ama kalabalık gruplara ayrılmış. Herkes kendi köşesinde."
 "Hoparlör: Yılın en başarılı öğrencisi... Vecihi Hürkuş!"
 show vecihi mutlu
@@ -1744,7 +1744,7 @@ end neutral
 music kotu
 clear
 bg bahce
-cutscene son_gun_kotu "Son gün töreni. Sahnede tek bir kişi var: sen. Alkışlar zorunlu ve soğuk."
+"Son gün töreni. Sahnede tek bir kişi var: sen. Alkışlar zorunlu ve soğuk."
 "Akşamüstü. Son gün töreni. Bahçe süslenmiş. Her yerde senin fotoğrafın."
 "Okulun girişindeki dev afişte sen. Kupayla. Yalnız."
 "Kupa senin. Burs senin. Gazetelerin birinci sayfası senin. Müdür her toplantıda senden bahsediyor."
