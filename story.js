@@ -72,7 +72,7 @@ window.GAME = {
     nuri:     { name: 'Nuri Demirağ',  color: '#16897a', voice: 190, wave: 'sawtooth', images: HI('nuri', true) },
     ali:      { name: 'Ali Çelikten',  color: '#7a4fb3', voice: 230, wave: 'triangle', images: HI('ali', false) },
     ataturk:  { name: 'Atatürk',       color: '#2f3640', voice: 170, wave: 'triangle', images: HI('ataturk', false) },
-    mudur:    { name: 'Müdür',         color: '#5b6577', hairStyle: 'thin',  hair: '#9a9a9a', voice: 140 }
+    mudur:    { name: 'Müdür', color: '#5b6577', voice: 200, wave: 'triangle', images: HI('mudur', false) }
   },
   phoneSender: { mehmet: 'Bilinmeyen numara' },
   maxOnScreen: 4,
@@ -89,7 +89,7 @@ window.GAME = {
     konferans: { label: 'Konferans salonu', img: 'art/konferans.jpg' },
     atolye:    { label: 'Atölye (eski fizik sınıfı)', img: 'art/sinif.png', filter: 'sepia(.3) saturate(1.15) brightness(.9) hue-rotate(-8deg) contrast(1.05)' },
     yarisma:   { label: 'Yarışma salonu', img: 'art/konferans.jpg', filter: 'brightness(1.08) saturate(1.1)' },
-    sokak:     { label: 'Şehir merkezi, gece', img: 'art/sokak.jpg' },
+    sokak:     { label: 'Kilim Sosyal Bilimler Lisesi, gece', img: 'art/sokak.jpg' },
     bos_sinif: { label: 'Boş sınıf',     img: 'art/sinif.png', filter: 'brightness(.32) saturate(.25) contrast(1.1)' }
   },
 
@@ -909,16 +909,18 @@ choice "Onu takip edecek misin?"
 bg giris
 "Mehmet giriş kapısından çıkıyor. On saniye bekleyip arkasından çıkıyorsun."
 bg sokak
-"Mehmet okuldan çıkıp şehir merkezine doğru yürüyor. Mesafeni koruyorsun."
-"Yol uzun sürüyor. Hava kararıyor. Bir ara ince bir yağmur başlıyor; vitrin ışıkları ıslak asfaltta uzayıp gidiyor."
-"Mehmet otobüs durağının yanındaki küçük bir kafeye giriyor. Durağın camının arkasına geçip içeri bakıyorsun."
-"Karşısında başka bir okulun forması var. Takım kaptanı. Bugün ön elemede yüksek puan alan takımın kaptanı."
+"Mehmet okuldan çıkıp ana caddeye doğru yürüyor. Mesafeni koruyorsun."
+"Yol uzun sürüyor. Hava kararıyor. Sonra yanağına soğuk bir şey değiyor."
+"Kar. Haziranın yirmi üçünde, kar yağıyor. Yoldan geçenlerin hiçbiri başını kaldırıp bakmıyor bile."
+"Mehmet komşu okulun, Kilim Sosyal Bilimler Lisesi'nin önünde duruyor. Lambanın altındaki bankta biri onu bekliyor. Bir çam ağacının arkasına saklanıp izliyorsun."
+"Bekleyen çocuğun üstünde o okulun forması var. Takım kaptanı. Bugün ön elemede yüksek puan alan takımın kaptanı."
 "Mehmet dosyayı masaya bırakıyor. Kaptan dosyayı açıp göz gezdiriyor, başını sallıyor ve masanın altından bir zarf uzatıyor."
 "Dosyanın kapağı bir an açık kalıyor. İçinde bir uçak çizimi. Bugün jürinin çok beğendiği o rakip uçak."
 "Demek bütün o projeleri... Mehmet yapıyormuş."
-"Kaptan gidiyor. Mehmet zarfı cebine koyuyor ve kafeden çıkıyor."
+"Kaptan okula doğru koşturuyor. Mehmet zarfı cebine koyuyor, banktaki karı elinin tersiyle silip oturuyor."
 show mehmet notr
-mehmet notr "Köşede saklanmana gerek yok. Beni takip ettiğini okuldan beri biliyorum."
+mehmet notr "Ağacın arkasında saklanmana gerek yok. Beni takip ettiğini okuldan beri biliyorum."
+mehmet dusunceli "Bir de kar. Sen de görüyorsun, değil mi? Herkes görmüyor."
 me "Sen... bütün takımların projelerini sen mi yapıyorsun?"
 mehmet dusunceli "Bazılarını. Çoğunu. Pazartesiden beri hiçbir kulüp beni tanımıyor, {name}. Ama yeteneğim bir yere gitmedi. Bir şekilde yaşamam lazım."
 mehmet notr "Onlar benim adımı saklıyor. Ben onların projesini yapıyorum. Adil bir anlaşma. Ya da öyle olduğunu söylüyorum kendime."
@@ -940,7 +942,7 @@ mehmet mutlu "Çok soru soruyorsun. Bu iyi bir şey. Çoğu insan hiç sormaz."
 mehmet notr "Ama bugünlük bu kadar. Henüz değil, {name}."
 "Mehmet köşeyi dönüyor. Arkasından koşuyorsun."
 hide mehmet
-"Köşeyi döndüğünde sokak bomboş. Ne Mehmet var, ne ayak sesi. Sadece rüzgâr."
+"Köşeyi döndüğünde sokak bomboş. Ne Mehmet var, ne ayak sesi. Sadece kar. Ve karın üstünde tek bir ayak izi bile yok."
 "Telefonun titriyor."
 phone mehmet "Kimseye söyleme. Ne gördüğünü de, ne duyduğunu da. Yarın görüşürüz."
 jump g3_gece
